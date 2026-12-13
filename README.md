@@ -300,8 +300,9 @@ takes the copies away again. If `initSpotlight` is called again before the
 first cleanup runs (React remounting in development), only the newest call
 answers.
 
-See [`examples/react/Example.tsx`](examples/react/Example.tsx). A plain HTML
-version is in [`examples/static/index.html`](examples/static/index.html), with
+See [`examples/react/Example.tsx`](examples/react/Example.tsx): the same page
+as the static example, footer by footer, the choices as React state. The
+plain HTML version is in [`examples/static/index.html`](examples/static/index.html), with
 a light/dark switch and five footers, each saying whether it shows on
 phones:
 

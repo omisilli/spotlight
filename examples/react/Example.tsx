@@ -13,7 +13,7 @@ export function Spotlights() {
 }
 
 /*
- * Four footers, as the static example has them. The logo is written once,
+ * Five footers, as the static example has them. The logo is written once,
  * inside data-pg-spotlight; the script adds the lit copy beside it after
  * hydration, so the server's HTML and the browser's agree.
  *
@@ -53,11 +53,30 @@ export function Spotlights() {
 type Light = "small" | "wide" | "wide-dark";
 function LightSwitch({ light, set, choices }: { light: Light; set: (l: Light) => void; choices: [Light, string][] }) {
     return (
-        <div role="group" aria-label="The light">
+        <div className="row" role="group" aria-label="The light">
             {choices.map(([value, label]) => (
                 <button key={value} type="button" aria-pressed={light === value} onClick={() => set(value)}>
                     {label}
                 </button>
+            ))}
+        </div>
+    );
+}
+
+/* A footer's columns of links — made up, as in the static example. */
+type Column = [string, string[]];
+function Columns({ columns }: { columns: Column[] }) {
+    return (
+        <div className="columns">
+            {columns.map(([head, items]) => (
+                <div key={head}>
+                    <b>{head}</b>
+                    <ul>
+                        {items.map((item) => (
+                            <li key={item}>{item}</li>
+                        ))}
+                    </ul>
+                </div>
             ))}
         </div>
     );
@@ -131,24 +150,33 @@ export function Playground() {
     css.push("", `<div class="logo" data-pg-spotlight${pick.grain === "on" ? " data-pg-spotlight-grain" : ""}>…</div>`);
 
     return (
-        <footer>
+        <footer className="footer">
             <h2>PlusGuard — every option · shown on phones</h2>
-            {(Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((group) => (
-                <fieldset key={group}>
-                    <legend>{GROUPS[group][0]}</legend>
-                    {GROUPS[group][1].map(([value, label]) => (
-                        <button
-                            key={value}
-                            type="button"
-                            aria-pressed={pick[group] === value}
-                            onClick={() => setPick({ ...pick, [group]: value })}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </fieldset>
-            ))}
-            <pre>{css.join("\n")}</pre>
+            <p>
+                Everything the light can do, on one logo. Pick, move the mouse over it, and the CSS for what you picked
+                is written below. None of it needs more than CSS: variables on the box, and the lit copy styled through{" "}
+                <code>[data-pg-spotlight-lit]</code>.
+            </p>
+            <div className="controls">
+                {(Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((group) => (
+                    <fieldset key={group}>
+                        <legend>{GROUPS[group][0]}</legend>
+                        <div className="row">
+                            {GROUPS[group][1].map(([value, label]) => (
+                                <button
+                                    key={value}
+                                    type="button"
+                                    aria-pressed={pick[group] === value}
+                                    onClick={() => setPick((p) => ({ ...p, [group]: value }))}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+                    </fieldset>
+                ))}
+            </div>
+            <pre className="code">{css.join("\n")}</pre>
             {/* The grain attribute comes and goes with the pick: index.css
                 reads it, so it takes effect at once. */}
             <div
@@ -173,8 +201,22 @@ export function Playground() {
    Hidden on phones — the default, as the Gaga site had it. */
 export function GagaFooter() {
     return (
-        <footer>
-            {/* … columns of links … */}
+        <footer className="footer">
+            <h2>Gaga — metal, grain, 40% showing · hidden on phones</h2>
+            <p>
+                <code>data-pg-spotlight data-pg-spotlight-grain</code>. The logo&apos;s own gradient fills it; its colours
+                come from the page, so they turn with light and dark. On a phone it is hidden — the default, as the Gaga
+                site had it.
+            </p>
+            <Columns
+                columns={[
+                    ["Products", ["All products"]],
+                    ["Company", ["About us", "Contact"]],
+                    ["Media", ["Brand", "Blog"]],
+                    ["Guides", ["All guides", "Videos"]],
+                    ["Support", ["Support centre", "Warranty"]],
+                ]}
+            />
             <div className="gaga" data-pg-spotlight data-pg-spotlight-grain>
                 <svg viewBox="0 0 1418.1 219.194" role="img" aria-label="Gaga">
                     <defs>
@@ -198,8 +240,22 @@ export function GagaFooter() {
    Shown on phones. */
 export function BaibarsFooter() {
     return (
-        <footer>
-            {/* … columns of links … */}
+        <footer className="footer">
+            <h2>Baibars — grain, 40% showing · shown on phones</h2>
+            <p>
+                The same, in the text colour: <code>--pg-spotlight-color</code> is <code>currentColor</code> unless set —
+                dark on a light page, light on a dark one. <code>data-pg-spotlight-touch</code>: on a phone it stays,
+                without the light, at <code>--pg-spotlight-touch</code> (0.2).
+            </p>
+            <Columns
+                columns={[
+                    ["Products", ["Industrial", "Test fly"]],
+                    ["Corporate", ["Cooperation", "Careers"]],
+                    ["Media", ["Newsroom", "Blog"]],
+                    ["Trust", ["Trust centre", "Fly safe"]],
+                    ["Dealers", ["Become a dealer"]],
+                ]}
+            />
             <div data-pg-spotlight data-pg-spotlight-grain data-pg-spotlight-touch>
                 <svg viewBox="0 0 1920.672 401.16" role="img" aria-label="Baibars">
                     <path d="M237.949,346.756a47.654,47.654,0,0,1-47.625,47.625H47.581V354.248L0,401.115V47.581L47.581,0V190.368l33.98-33.98H190.324a47.654,47.654,0,0,1,47.625,47.625V346.8Zm-47.581,6.778V197.146H47.581V353.535H190.368Z" />
@@ -222,14 +278,28 @@ export function BugattiFooter() {
     // Its wide soft light, or a small circle — the same logo either way.
     const [light, setLight] = useState<Light>("wide");
     return (
-        <footer>
-            {/* … columns of links … */}
+        <footer className="footer">
+            <h2>Bugatti — dark until found, edge to edge · shown on phones</h2>
+            <p>
+                As bugatti.com&apos;s footer has it: <code>--pg-spotlight-base: 0</code>, so nothing shows without the
+                light — but the light is as wide as the logo and fades all the way (<code>--pg-spotlight-size: 0%</code>,{" "}
+                <code>--pg-spotlight-fade: 60%</code>, at <code>--pg-spotlight-lit: 0.4</code>), so the letters only fade
+                out the farther they are from the pointer. Or a small circle, still dark around it. On a phone it stays at
+                0.2 — so a logo that is dark until found is not lost there.
+            </p>
             <LightSwitch
                 light={light}
                 set={setLight}
                 choices={[
                     ["wide", "Wide and soft — as bugatti.com"],
                     ["small", "A small circle, dark"],
+                ]}
+            />
+            <Columns
+                columns={[
+                    ["Models", ["One", "Two"]],
+                    ["Brand", ["Heritage", "Contact"]],
+                    ["Owners", ["Service", "Parts"]],
                 ]}
             />
             {/* Shown on phones too, at 0.2: dark until found is not lost there. */}
@@ -256,8 +326,15 @@ export function BugattiFooter() {
 export function FontFooter() {
     const [light, setLight] = useState<Light>("small");
     return (
-        <footer>
-            {/* … columns of links … */}
+        <footer className="footer">
+            <h2>Set in a font — 40% showing, on the bottom · shown on phones</h2>
+            <p>
+                The same &quot;PlusGuard&quot;, as <code>&lt;text&gt;</code> in an SVG — Roboto Black. The SVG&apos;s{" "}
+                <code>viewBox</code> keeps it the width of the page, like a drawing; until the font has loaded, a fallback
+                stands in. No text cursor over it, nothing to select. The grain is the same fine one as above: it is
+                measured in the page&apos;s pixels, not the drawing&apos;s. The light again, three ways — on a logo that
+                shows without it, and dark:
+            </p>
             <LightSwitch
                 light={light}
                 set={setLight}
@@ -265,6 +342,13 @@ export function FontFooter() {
                     ["small", "A small circle — the default"],
                     ["wide", "Wide and soft"],
                     ["wide-dark", "Wide, soft and dark — as bugatti.com"],
+                ]}
+            />
+            <Columns
+                columns={[
+                    ["Engine", ["Packages", "Themes"]],
+                    ["Docs", ["Guides", "Examples"]],
+                    ["Company", ["About", "Contact"]],
                 ]}
             />
             {/* Shown on phones. On the page's bottom, uncut, within the side
@@ -280,5 +364,30 @@ export function FontFooter() {
                 </svg>
             </div>
         </footer>
+    );
+}
+
+/* The example page, as the static one: the same footers, in the same
+   order. */
+export default function Example() {
+    return (
+        <>
+            <Spotlights />
+            <header>
+                <h1>spotlight</h1>
+                <p>
+                    Move the mouse over the logos at the bottom of each footer: a circle of light follows it. The logo is
+                    written once; the script lays a lit copy over it and opens it only around the pointer — and keeps it
+                    there while the page scrolls. On a touch screen there is no pointer, so no light: a logo is hidden
+                    there unless it asks to stay (<code>data-pg-spotlight-touch</code>) — here all stay but Gaga&apos;s.
+                    Each footer says which. The first one has every option, to try.
+                </p>
+            </header>
+            <Playground />
+            <GagaFooter />
+            <BaibarsFooter />
+            <BugattiFooter />
+            <FontFooter />
+        </>
     );
 }
