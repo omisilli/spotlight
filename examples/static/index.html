@@ -144,6 +144,7 @@
                 padding: 0;
                 display: grid;
                 gap: 0.5rem;
+                align-content: start;
             }
             .controls legend {
                 padding: 0;
@@ -385,7 +386,15 @@
                     </div>
                 </fieldset>
             </div>
-            <pre class="code" id="code"></pre>
+            <pre class="code" id="code">
+.logo {
+    --pg-spotlight-base: 0.4;
+    --pg-spotlight-lit: 0.6;
+    --pg-spotlight-size: 160px;
+    --pg-spotlight-fade: 420px;
+}
+
+&lt;div class="logo" data-pg-spotlight data-pg-spotlight-grain&gt;…&lt;/div&gt;</pre>
             <div class="play on-bottom" id="play" data-pg-spotlight data-pg-spotlight-grain data-pg-spotlight-touch>
                 <!-- "PlusGuard" in Roboto Black, tight, drawn as a path. -->
                 <svg viewBox="10.74 -150 881.88 151.95" role="img" aria-label="PlusGuard">

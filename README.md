@@ -38,7 +38,7 @@ Or the CSS from CSS, which lets you pick the cascade layer:
 </script>
 ```
 
-Pin the version (`@1.2.1`) on a live site. A pinned URL never changes;
+Pin the version (`@1.2.2`) on a live site. A pinned URL never changes;
 `@1` follows the newest 1.x release.
 
 ## Attributes
@@ -319,3 +319,30 @@ phones:
    or wide, soft and dark.
 
 The React example has the same five.
+
+## In practice, with our other packages
+
+The same page once more, the way we would build it on a site — start from
+this one: [`examples/in-practice/static`](examples/in-practice/static/index.html),
+[`examples/in-practice/react`](examples/in-practice/react/Example.tsx), and
+the look they share, [`example.css`](examples/in-practice/example.css).
+
+| Package            | What it does there                                                    |
+| ------------------ | --------------------------------------------------------------------- |
+| `skeleton`         | Grey words in the footers' columns, as tall as the links they stand for |
+| `loading-progress` | The line along the top, until nothing on the page is `aria-busy`      |
+| `scrollbar`, Lenis | The page's scroll and its bar; the light stays on the pointer as they move the page |
+
+- **The logo waits for nothing.** It is in the HTML, and lit once the script has
+  run; only the links above it come from the server. The grey ones are as tall, so
+  the logo does not move when they arrive.
+- **An edge-to-edge logo runs under the bar**, as a banner would: no gutter.
+
+Lenis with our own bar is what we recommend, and what the page opens with; two
+switches at its top show it without either. It stands on the skeleton every site
+of ours has — the page in `.pg-bodyUp`, the footer in `.pg-bodyDown`, both in
+`.pg-body`. The last footer is the page's own; the others are samples.
+
+The box at the top left is the example's, not the page's: how long the
+made-up server takes, from 0 to 5 seconds. On a site, leave out its files —
+`demo.css`, `static/demo.js` and `react/DemoWait.tsx`.

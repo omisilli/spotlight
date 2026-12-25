@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { initSpotlight } from "@plusguard/spotlight";
 import "@plusguard/spotlight/index.css";
 
@@ -382,6 +382,7 @@ export default function Example() {
                     there unless it asks to stay (<code>data-pg-spotlight-touch</code>) — here all stay but Gaga&apos;s.
                     Each footer says which. The first one has every option, to try.
                 </p>
+                <SchemeSwitch />
             </header>
             <Playground />
             <GagaFooter />
@@ -390,4 +391,51 @@ export default function Example() {
             <FontFooter />
         </>
     );
+}
+
+/* ---------- The example's own: the colour scheme, one for every example ---- */
+
+function SchemeSwitch() {
+    const [choice, setChoice] = useScheme();
+    // Before the paint, not after it: no flash of the other one.
+    useLayoutEffect(() => {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => {
+            const dark = choice === "dark" || (choice === "system" && system.matches);
+            document.documentElement.dataset.scheme = dark ? "dark" : "light";
+        };
+        apply();
+        system.addEventListener("change", apply);
+        return () => system.removeEventListener("change", apply);
+    }, [choice]);
+    return (
+        <div className="scheme" role="group" aria-label="Colour scheme">
+            {["system", "light", "dark"].map((c) => (
+                <button key={c} type="button" aria-pressed={c === choice} onClick={() => setChoice(c)}>
+                    {c[0].toUpperCase() + c.slice(1)}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function useScheme() {
+    const value = useSyncExternalStore(
+        listen,
+        () => localStorage.getItem("pg-example-scheme") || "system",
+        () => "system",
+    );
+    const set = (next: string) => {
+        localStorage.setItem("pg-example-scheme", next);
+        dispatchEvent(new Event("pg-example:kept"));
+    };
+    return [value, set] as const;
+}
+function listen(changed: () => void) {
+    addEventListener("storage", changed);
+    addEventListener("pg-example:kept", changed);
+    return () => {
+        removeEventListener("storage", changed);
+        removeEventListener("pg-example:kept", changed);
+    };
 }

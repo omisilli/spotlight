@@ -1,0 +1,329 @@
+/*
+ * The page's look, the same in the static and the React example: that of
+ * examples/static, with skeleton's grey words in the footers' columns.
+ */
+
+:root {
+    --bg: #f6f6f4;
+    --fg: #18181b;
+    --muted: #6b6b72;
+    --line: #e4e4e0;
+    --footer: #ececea;
+    /* The Gaga logo's metal, for a light page: darker, so it reads. */
+    --metal-1: #4a4a4a;
+    --metal-2: #2b2b2b;
+    --metal-3: #6a6a6a;
+    --metal-4: #1c1c1c;
+    --metal-5: #2b2b2b;
+    --metal-6: #4a4a4a;
+    --gold: #a07400;
+    /* Light that blends: darker where it falls, on a light page. */
+    --blend: multiply;
+    color-scheme: light;
+}
+/* Dark: as the switch says — or the system, its default. */
+:root[data-scheme="dark"] {
+    --bg: #111113;
+    --fg: #ededef;
+    --muted: #9a9aa3;
+    --line: #2c2c31;
+    --footer: #000;
+    /* The Gaga site's own metal. */
+    --metal-1: #e0e0e0;
+    --metal-2: silver;
+    --metal-3: #f5f5f5;
+    --metal-4: #a8a8a8;
+    --metal-5: silver;
+    --metal-6: #e0e0e0;
+    --gold: #e0b34a;
+    --blend: screen;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    font:
+        16px/1.6 system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+}
+code {
+    font:
+        0.85em/1.4 ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+    padding: 0.15em 0.4em;
+    border-radius: 0.35em;
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+a {
+    color: inherit;
+}
+
+/* The skeleton every site of ours stands on: the page above, the footer
+   below, at the screen's bottom however short the page is. */
+.pg-body {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+.pg-bodyUp {
+    width: 100%;
+    flex: 1;
+    position: relative;
+}
+.pg-bodyDown {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Aligned with the footers below: the same side padding. */
+header {
+    padding: 4rem clamp(1.25rem, 3vw, 3rem) 3rem;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+}
+/* Demo only (demo.css): the footers run the whole width, so the box at the
+   top left stays up there with the page's first words, which move over. */
+body .demo-wait {
+    position: absolute;
+}
+@media (width >= 80rem) {
+    header {
+        padding-left: 17rem;
+    }
+}
+h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+}
+header p {
+    max-width: 46rem;
+    color: var(--muted);
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.row button,
+.row a {
+    font: inherit;
+    font-size: 0.9rem;
+    color: inherit;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+.row button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+}
+
+/* Each section: a footer as the sites have it — columns of links,
+   then the logo across the whole width at the very bottom. */
+.footer {
+    background: var(--footer);
+    padding: 3.5rem clamp(1.25rem, 3vw, 3rem) 0;
+    display: grid;
+    gap: 3rem;
+    border-top: 1px solid var(--line);
+}
+.footer h2 {
+    font-size: 1rem;
+}
+.footer > p {
+    max-width: 40rem;
+    color: var(--muted);
+    margin-top: -2.5rem;
+}
+/* The playground: every option on one logo. */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin-top: -1.5rem;
+}
+.controls fieldset {
+    border: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+}
+.controls legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+.code {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    font:
+        0.8rem/1.6 ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+    white-space: pre;
+    overflow-x: auto;
+    color: var(--muted);
+}
+/* Its colours, set by the buttons. */
+.play[data-colour="brand"] {
+    --pg-spotlight-color: #ff0033;
+}
+.play[data-colour="gold"] > [data-pg-spotlight-lit] {
+    fill: var(--gold);
+}
+/* A 1px line is lost in the grain: the outline goes without it. */
+.play[data-colour="outline"] > svg:not([data-pg-spotlight-lit]) {
+    filter: none;
+}
+.play[data-colour="outline"] > svg:not([data-pg-spotlight-lit]) path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+}
+.play[data-blend="on"] > [data-pg-spotlight-lit] {
+    mix-blend-mode: var(--blend);
+}
+
+.footer > .row {
+    margin-top: -2rem;
+}
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 2rem;
+    font-size: 0.9rem;
+}
+.columns ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--muted);
+}
+.columns b {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+/* Waiting: grey words in the same places, as tall as the real ones — so the
+   logo below does not move when they arrive. */
+.columns [data-pg-skeleton] {
+    width: 6rem;
+    --pg-skeleton-last: 100%;
+}
+.columns b[data-pg-skeleton] {
+    width: 4.5rem;
+}
+.footer [data-pg-spotlight] {
+    padding-bottom: 1.5rem;
+}
+
+/* The Gaga logo: its gradient's colours come from the page, so
+   they turn with light and dark. */
+.gaga stop:nth-child(1) { stop-color: var(--metal-1); }
+.gaga stop:nth-child(2) { stop-color: var(--metal-2); }
+.gaga stop:nth-child(3) { stop-color: var(--metal-3); }
+.gaga stop:nth-child(4) { stop-color: var(--metal-4); }
+.gaga stop:nth-child(5) { stop-color: var(--metal-5); }
+.gaga stop:nth-child(6) { stop-color: var(--metal-6); }
+
+/* Bugatti: nothing without the light — and the light as wide as
+   the logo, fading all the way, at bugatti.com's strength. So
+   it is never all dark: the letters fade out the farther they
+   are from the pointer. */
+.bugatti {
+    --pg-spotlight-base: 0;
+    --pg-spotlight-lit: 0.4;
+}
+.bugatti[data-light="small"] {
+    --pg-spotlight-lit: 0.6;
+}
+
+/* The light's two shapes, switched by the buttons: as wide as the
+   logo and fading all the way — or, without this, the package's
+   small circle (160px, fading out by 420px). */
+[data-light="wide"] {
+    --pg-spotlight-size: 0%;
+    --pg-spotlight-fade: 60%;
+}
+/* Wide and soft, and dark: nothing without the light — bugatti.com's. */
+[data-light="wide-dark"] {
+    --pg-spotlight-base: 0;
+    --pg-spotlight-lit: 0.4;
+    --pg-spotlight-size: 0%;
+    --pg-spotlight-fade: 60%;
+}
+
+/* Edge to edge, flush with the bottom: out of the footer's side
+   padding, and cut a little by the page's edge — as bugatti.com
+   has it. */
+.footer .flush {
+    margin-inline: calc(-1 * clamp(1.25rem, 3vw, 3rem));
+}
+.footer .flush {
+    padding-bottom: 0;
+    overflow: hidden;
+}
+.flush > * {
+    margin-bottom: -1%;
+}
+/* On the bottom, uncut: within the side padding, the letters
+   standing on the page's bottom edge — the viewBox ends where
+   they do, so there is nothing to cut. */
+.footer .on-bottom {
+    padding-bottom: 0;
+}
+/* The example's switches. */
+.switches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.scheme {
+    display: inline-flex;
+    width: fit-content;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.scheme button {
+    padding: 0.35rem 0.8rem;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: var(--muted);
+    background: none;
+    cursor: pointer;
+}
+.scheme button[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--fg);
+}
