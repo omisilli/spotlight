@@ -95,16 +95,6 @@ header {
     gap: 1rem;
     justify-items: start;
 }
-/* Demo only (demo.css): the footers run the whole width, so the box at the
-   top left stays up there with the page's first words, which move over. */
-body .demo-wait {
-    position: absolute;
-}
-@media (width >= 80rem) {
-    header {
-        padding-left: 17rem;
-    }
-}
 h1 {
     font-size: 1.6rem;
     line-height: 1.25;
